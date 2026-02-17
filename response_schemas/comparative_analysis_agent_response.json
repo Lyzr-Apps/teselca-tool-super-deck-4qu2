@@ -1,0 +1,46 @@
+{
+  "agent_name": "Comparative Analysis Agent",
+  "agent_id": "6993d85cf9e30d409c862634",
+  "description": "Performs side-by-side environmental impact comparison between product options or materials, identifying trade-offs and recommending the lower-impact alternative",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "products_compared": ["string"],
+    "impact_categories": [
+      {
+        "category": "string",
+        "unit": "string",
+        "values": [
+          {
+            "product": "string",
+            "value": "number",
+            "rating": "string"
+          }
+        ]
+      }
+    ],
+    "recommendation": "string",
+    "trade_offs": "string",
+    "improvement_suggestions": "string"
+  },
+  "example_response": {
+    "products_compared": ["sample string"],
+    "impact_categories": [
+      {
+        "category": "sample string",
+        "unit": "sample string",
+        "values": [
+          {
+            "product": "sample string",
+            "value": 0,
+            "rating": "sample string"
+          }
+        ]
+      }
+    ],
+    "recommendation": "sample string",
+    "trade_offs": "sample string",
+    "improvement_suggestions": "sample string"
+  }
+}

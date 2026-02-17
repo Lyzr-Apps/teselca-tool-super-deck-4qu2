@@ -1,0 +1,61 @@
+{
+  "app_name": "TeseLCA",
+  "pattern": "manager-subagent-hybrid",
+  "agents": {
+    "carbon_footprint_agent": {
+      "agent_id": "6993d85c2d1740155006e4f7",
+      "name": "Carbon Footprint Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "compliance_analyst_agent": {
+      "agent_id": "6993d85cf9e30d409c862632",
+      "name": "Compliance Analyst Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "comparative_analysis_agent": {
+      "agent_id": "6993d85cf9e30d409c862634",
+      "name": "Comparative Analysis Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "lca_orchestrator": {
+      "agent_id": "6993d87761c11fd7a47196e1",
+      "name": "LCA Orchestrator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "6993d85c2d1740155006e4f7",
+        "6993d85cf9e30d409c862632",
+        "6993d85cf9e30d409c862634"
+      ]
+    },
+    "report_generator_agent": {
+      "agent_id": "6993d887daf10133fd24fc94",
+      "name": "Report Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "file_output": true
+    }
+  },
+  "agent_ids": [
+    "6993d85c2d1740155006e4f7",
+    "6993d85cf9e30d409c862632",
+    "6993d85cf9e30d409c862634",
+    "6993d87761c11fd7a47196e1",
+    "6993d887daf10133fd24fc94"
+  ],
+  "response_schemas": [
+    "response_schemas/carbon_footprint_agent_response.json",
+    "response_schemas/compliance_analyst_agent_response.json",
+    "response_schemas/comparative_analysis_agent_response.json",
+    "response_schemas/lca_orchestrator_response.json",
+    "response_schemas/report_generator_agent_response.json"
+  ]
+}

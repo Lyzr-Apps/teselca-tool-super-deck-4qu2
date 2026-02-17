@@ -1,0 +1,38 @@
+{
+  "agent_name": "Compliance Analyst Agent",
+  "agent_id": "6993d85cf9e30d409c862632",
+  "description": "Evaluates the product's environmental profile against relevant regulations (ISO 14040/44, EU taxonomy, GHG Protocol) and flags gaps or non-compliance areas",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_compliance_score": "number",
+    "overall_status": "string",
+    "regulations": [
+      {
+        "regulation_name": "string",
+        "status": "string",
+        "gaps": "string",
+        "required_actions": "string",
+        "priority": "string"
+      }
+    ],
+    "data_gaps": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "overall_compliance_score": 0,
+    "overall_status": "sample string",
+    "regulations": [
+      {
+        "regulation_name": "sample string",
+        "status": "sample string",
+        "gaps": "sample string",
+        "required_actions": "sample string",
+        "priority": "sample string"
+      }
+    ],
+    "data_gaps": "sample string",
+    "summary": "sample string"
+  }
+}

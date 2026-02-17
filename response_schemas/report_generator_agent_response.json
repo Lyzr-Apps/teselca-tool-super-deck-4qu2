@@ -1,0 +1,38 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "6993d887daf10133fd24fc94",
+  "description": "Compiles the complete LCA assessment -- carbon footprint breakdown, compliance status, comparative analysis, and recommendations -- into a professionally formatted downloadable PDF report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "executive_summary": "string",
+    "product_scope": "string",
+    "carbon_footprint_section": "string",
+    "compliance_section": "string",
+    "comparative_section": "string",
+    "recommendations_section": "string",
+    "methodology_section": "string",
+    "conclusion": "string"
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "executive_summary": "sample string",
+    "product_scope": "sample string",
+    "carbon_footprint_section": "sample string",
+    "compliance_section": "sample string",
+    "comparative_section": "sample string",
+    "recommendations_section": "sample string",
+    "methodology_section": "sample string",
+    "conclusion": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

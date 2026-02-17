@@ -1,0 +1,38 @@
+{
+  "agent_name": "Carbon Footprint Agent",
+  "agent_id": "6993d85c2d1740155006e4f7",
+  "description": "Calculates detailed carbon emissions across all lifecycle stages (raw materials, manufacturing, transport, use, end-of-life) using emission factors and user-provided data",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_emissions_kg_co2e": "number",
+    "lifecycle_stages": [
+      {
+        "stage_name": "string",
+        "emissions_kg_co2e": "number",
+        "percentage": "number",
+        "key_sources": "string",
+        "data_quality": "string"
+      }
+    ],
+    "highest_impact_stage": "string",
+    "methodology_notes": "string",
+    "assumptions": "string"
+  },
+  "example_response": {
+    "total_emissions_kg_co2e": 0,
+    "lifecycle_stages": [
+      {
+        "stage_name": "sample string",
+        "emissions_kg_co2e": 0,
+        "percentage": 0,
+        "key_sources": "sample string",
+        "data_quality": "sample string"
+      }
+    ],
+    "highest_impact_stage": "sample string",
+    "methodology_notes": "sample string",
+    "assumptions": "sample string"
+  }
+}

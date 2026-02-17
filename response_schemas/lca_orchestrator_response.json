@@ -1,0 +1,136 @@
+{
+  "agent_name": "LCA Orchestrator",
+  "agent_id": "6993d87761c11fd7a47196e1",
+  "description": "Coordinates the carbon footprint, compliance, and comparative analysis sub-agents; aggregates results into a unified assessment output with recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "assessment_summary": "string",
+    "environmental_score": "number",
+    "carbon_footprint": {
+      "total_emissions_kg_co2e": "number",
+      "lifecycle_stages": [
+        {
+          "stage_name": "string",
+          "emissions_kg_co2e": "number",
+          "percentage": "number",
+          "key_sources": "string",
+          "data_quality": "string"
+        }
+      ],
+      "highest_impact_stage": "string",
+      "methodology_notes": "string",
+      "assumptions": "string"
+    },
+    "compliance": {
+      "overall_compliance_score": "number",
+      "overall_status": "string",
+      "regulations": [
+        {
+          "regulation_name": "string",
+          "status": "string",
+          "gaps": "string",
+          "required_actions": "string",
+          "priority": "string"
+        }
+      ],
+      "data_gaps": "string",
+      "summary": "string"
+    },
+    "comparative_analysis": {
+      "products_compared": [
+        "string"
+      ],
+      "impact_categories": [
+        {
+          "category": "string",
+          "unit": "string",
+          "values": [
+            {
+              "product": "string",
+              "value": "number",
+              "rating": "string"
+            }
+          ]
+        }
+      ],
+      "recommendation": "string",
+      "trade_offs": "string",
+      "improvement_suggestions": "string"
+    },
+    "recommendations": [
+      {
+        "action": "string",
+        "impact_area": "string",
+        "estimated_reduction": "string",
+        "priority": "string"
+      }
+    ],
+    "overall_rating": "string"
+  },
+  "example_response": {
+    "assessment_summary": "sample string",
+    "environmental_score": 0,
+    "carbon_footprint": {
+      "total_emissions_kg_co2e": 0,
+      "lifecycle_stages": [
+        {
+          "stage_name": "sample string",
+          "emissions_kg_co2e": 0,
+          "percentage": 0,
+          "key_sources": "sample string",
+          "data_quality": "sample string"
+        }
+      ],
+      "highest_impact_stage": "sample string",
+      "methodology_notes": "sample string",
+      "assumptions": "sample string"
+    },
+    "compliance": {
+      "overall_compliance_score": 0,
+      "overall_status": "sample string",
+      "regulations": [
+        {
+          "regulation_name": "sample string",
+          "status": "sample string",
+          "gaps": "sample string",
+          "required_actions": "sample string",
+          "priority": "sample string"
+        }
+      ],
+      "data_gaps": "sample string",
+      "summary": "sample string"
+    },
+    "comparative_analysis": {
+      "products_compared": [
+        "sample string"
+      ],
+      "impact_categories": [
+        {
+          "category": "sample string",
+          "unit": "sample string",
+          "values": [
+            {
+              "product": "sample string",
+              "value": 0,
+              "rating": "sample string"
+            }
+          ]
+        }
+      ],
+      "recommendation": "sample string",
+      "trade_offs": "sample string",
+      "improvement_suggestions": "sample string"
+    },
+    "recommendations": [
+      {
+        "action": "sample string",
+        "impact_area": "sample string",
+        "estimated_reduction": "sample string",
+        "priority": "sample string"
+      }
+    ],
+    "overall_rating": "sample string"
+  }
+}
