@@ -440,6 +440,89 @@ function InlineMessage({ type, message }: { type: 'error' | 'success' | 'info'; 
   )
 }
 
+// ==================== RESPONSE EXTRACTION ====================
+
+/**
+ * Robustly extract AssessmentData from an agent response.
+ * Manager agents can return data in many nested/stringified formats.
+ * This function tries multiple access paths and parsing strategies.
+ */
+function extractAssessmentFromResponse(result: AIAgentResponse): AssessmentData | null {
+  // Helper: try JSON.parse on a string, return null on failure
+  const safeParse = (s: string): any => {
+    try { return JSON.parse(s) } catch { return null }
+  }
+
+  // Helper: check if an object looks like valid AssessmentData
+  const isAssessmentData = (obj: any): obj is AssessmentData => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false
+    // Must have at least one of the core fields
+    return (
+      'assessment_summary' in obj ||
+      'carbon_footprint' in obj ||
+      'environmental_score' in obj ||
+      'compliance' in obj ||
+      'recommendations' in obj ||
+      'overall_rating' in obj
+    )
+  }
+
+  // Helper: recursively search for assessment data in nested objects
+  const findAssessmentData = (obj: any, depth: number = 0): AssessmentData | null => {
+    if (depth > 6 || !obj) return null
+
+    // Direct match
+    if (isAssessmentData(obj)) return obj as AssessmentData
+
+    // If it's a string, try to parse it
+    if (typeof obj === 'string') {
+      const parsed = safeParse(obj)
+      if (parsed) return findAssessmentData(parsed, depth + 1)
+      return null
+    }
+
+    if (typeof obj !== 'object' || Array.isArray(obj)) return null
+
+    // Try common wrapper keys in priority order
+    const keys = ['result', 'data', 'response', 'output', 'text', 'message', 'content', 'answer']
+    for (const key of keys) {
+      if (key in obj && obj[key] != null) {
+        const found = findAssessmentData(obj[key], depth + 1)
+        if (found) return found
+      }
+    }
+
+    return null
+  }
+
+  if (!result) return null
+
+  // Path 1: Direct access — result.response.result is already the AssessmentData
+  const directResult = result.response?.result
+  if (directResult) {
+    const found = findAssessmentData(directResult, 0)
+    if (found) return found
+  }
+
+  // Path 2: Check result.response.message (sometimes the data is here)
+  if (result.response?.message) {
+    const found = findAssessmentData(result.response.message, 0)
+    if (found) return found
+  }
+
+  // Path 3: Try raw_response (the unparsed API response)
+  if (result.raw_response) {
+    const found = findAssessmentData(result.raw_response, 0)
+    if (found) return found
+  }
+
+  // Path 4: Try the entire result object itself
+  const found = findAssessmentData(result, 0)
+  if (found) return found
+
+  return null
+}
+
 // ==================== MAIN PAGE ====================
 
 export default function Page() {
@@ -550,11 +633,36 @@ Please perform a complete Life Cycle Assessment including carbon footprint calcu
 
     try {
       const result: AIAgentResponse = await callAIAgent(message, LCA_ORCHESTRATOR_ID)
-      if (result.success && result.response?.result) {
-        const data = result.response.result as unknown as AssessmentData
-        setAssessmentData(data)
-        setCurrentView('results')
-        setStatusMessage({ type: 'success', message: 'Assessment completed successfully.' })
+      if (result.success) {
+        const data = extractAssessmentFromResponse(result)
+        if (data) {
+          // Ensure arrays are actual arrays (guard against malformed data)
+          if (data.carbon_footprint && !Array.isArray(data.carbon_footprint.lifecycle_stages)) {
+            data.carbon_footprint.lifecycle_stages = []
+          }
+          if (data.compliance && !Array.isArray(data.compliance.regulations)) {
+            data.compliance.regulations = []
+          }
+          if (!Array.isArray(data.recommendations)) {
+            data.recommendations = []
+          }
+          if (data.comparative_analysis) {
+            if (!Array.isArray(data.comparative_analysis.impact_categories)) {
+              data.comparative_analysis.impact_categories = []
+            }
+            if (!Array.isArray(data.comparative_analysis.products_compared)) {
+              data.comparative_analysis.products_compared = []
+            }
+          }
+          setAssessmentData(data)
+          setCurrentView('results')
+          setStatusMessage({ type: 'success', message: 'Assessment completed successfully.' })
+        } else {
+          // Agent returned success but we couldn't extract structured data
+          const fallbackMsg = result.response?.message
+            ?? (typeof result.response?.result === 'object' ? JSON.stringify(result.response.result).substring(0, 200) : String(result.response?.result ?? ''))
+          setAssessmentError(`Assessment completed but the response could not be parsed into structured results. Agent response: ${fallbackMsg || 'Empty response'}`)
+        }
       } else {
         setAssessmentError(result.error ?? result.response?.message ?? 'Assessment failed. Please try again.')
       }
